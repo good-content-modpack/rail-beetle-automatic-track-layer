@@ -1,4 +1,4 @@
-# Rail Beetle — playtest qualification inventory (source, not a pass report)
+# Rail Beetle: Automatic Track Layer — playtest qualification inventory (source, not a pass report)
 
 This document describes **this checkout's authored source**. It does not certify the staged build-69 binaries: compare the shipped artifact hash and resources to the candidate manifest before attributing any result to the pack. The friends' world has not begun. No tests, builds, native servers or clients were run for this inventory; all checks below remain **unrun** pending review and explicit test authorization. Build 69 is a candidate reference, not an execution authorization.
 
