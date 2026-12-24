@@ -6,4 +6,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "better-rail-beetle"
+rootProject.name = "rail-beetle-automatic-track-layer"

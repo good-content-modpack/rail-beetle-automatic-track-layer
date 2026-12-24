@@ -9,7 +9,7 @@ tasks.register('verifyNativeWitnessRunConfigGuard') {
         minecraft.runs.each { run ->
             boolean expected = witnessValue == 'true' && run.name == 'gameTestServer'
             def attached = run.allSources.count { it.name == 'nativeFixture' }
-            def mixins = run.args.count { it == 'better_rail_beetle_native_witness.mixins.json' }
+            def mixins = run.args.count { it == 'rail_beetle_native_witness.mixins.json' }
             boolean enabledProperty = run.properties['bc.rail.nativeWitness.enabled'] == 'true'
             if (attached != (expected ? 1 : 0) || mixins != (expected ? 1 : 0) || enabledProperty != expected ||
                     run.allSources.any { it.name == 'nativeFixtureTest' })
@@ -27,7 +27,7 @@ if (witnessValue == 'true') {
     if (UUID.fromString(token).toString() != token || directory.parentFile != layout.buildDirectory.dir('gametest').get().asFile.canonicalFile)
         throw new GradleException('Witness requires the existing fresh owning native UUID RunConfig')
     nativeRun.mods.getByName(project.property('mod_id').toString()).source(sourceSets.getByName('nativeFixture'))
-    nativeRun.args('--mixin', 'better_rail_beetle_native_witness.mixins.json')
+    nativeRun.args('--mixin', 'rail_beetle_native_witness.mixins.json')
     nativeRun.property('bc.rail.nativeWitness.enabled', 'true')
     nativeRun.property('bc.rail.nativeWitness.token', token)
     nativeRun.property('bc.rail.nativeWitness.output', new File(directory, 'native-witness.json').absolutePath)
@@ -50,7 +50,7 @@ if (witnessValue == 'true') {
             ['ClearBoundaryWitnessMixin': 'net.minecraft.gametest.framework.StructureUtils',
              'ClearMutationWitnessMixin': 'net.minecraft.world.level.Level',
              'PendingPromotionWitnessMixin': 'net.minecraft.world.level.chunk.LevelChunk'].each { mixin, target ->
-                def application = 'Mixing ' + mixin + ' from better_rail_beetle_native_witness.mixins.json into ' + target
+                def application = 'Mixing ' + mixin + ' from rail_beetle_native_witness.mixins.json into ' + target
                 if (debug.readLines().count { it.contains(application) } != 1)
                     throw new GradleException('Missing/duplicate actual native witness mixin application: ' + mixin)
             }

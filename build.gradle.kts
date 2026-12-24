@@ -57,7 +57,7 @@ val nativeWitnessTest by tasks.registering(Test::class) {
 val verifyWitnessShippingExclusion by tasks.registering(JavaExec::class) {
     dependsOn("stageRuntimeJar", "sourcesJar", nativeFixture.classesTaskName)
     classpath = nativeFixture.output
-    mainClass.set("com.bettercontent.betterrailbeetle.nativefixture.WitnessArchiveGuard")
+    mainClass.set("com.goodcontent.railbeetle.nativefixture.WitnessArchiveGuard")
     args(layout.buildDirectory.file("libs/${base.archivesName.get()}-$modVersion.jar").get().asFile.absolutePath,
         tasks.named<Jar>("sourcesJar").get().archiveFile.get().asFile.absolutePath)
 }
@@ -70,7 +70,7 @@ minecraft {
             workingDirectory(project.file("run"))
             property("forge.logging.console.level", "info")
             // Exploded source runs need the same config registered by the runtime JAR manifest.
-            args("--mixin", "better_rail_beetle.mixins.json")
+            args("--mixin", "rail_beetle.mixins.json")
             property("mixin.env.remapRefMap", "true")
             property("mixin.env.refMapRemappingFile", file("build/createSrgToMcp/output.srg").absolutePath)
             mods { create(modId) { source(sourceSets.main.get()) } }
@@ -83,19 +83,19 @@ minecraft {
             property("forge.gameTestServer", "true")
             property("forge.enabledGameTestNamespaces", modId)
             mods { getByName(modId) { source(nativeClear) } }
-            args("--mixin", "better_rail_beetle_native_clear.mixins.json")
+            args("--mixin", "rail_beetle_native_clear.mixins.json")
             arg("--nogui")
         }
         create("visualServer") {
             parent(baseServer)
             workingDirectory(project.file("run-visual-server"))
-            mods { create("better_rail_beetle_visual_harness") { source(visualHarness) } }
+            mods { create("rail_beetle_visual_harness") { source(visualHarness) } }
         }
         create("visualClient") {
             parent(baseClient)
             workingDirectory(project.file("run-visual-client"))
             args("--quickPlayMultiplayer", "127.0.0.1:25565", "--width", "1280", "--height", "720")
-            mods { create("better_rail_beetle_visual_harness") { source(visualHarness) } }
+            mods { create("rail_beetle_visual_harness") { source(visualHarness) } }
         }
     }
 }
@@ -167,7 +167,7 @@ tasks.withType<org.gradle.api.tasks.bundling.AbstractArchiveTask>().configureEac
     isReproducibleFileOrder = true
 }
 tasks.named<Jar>("jar") {
-    manifest.attributes("MixinConfigs" to "better_rail_beetle.mixins.json")
+    manifest.attributes("MixinConfigs" to "rail_beetle.mixins.json")
     finalizedBy("reobfJar")
 }
 

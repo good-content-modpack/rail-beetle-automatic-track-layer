@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.goodcontent.railbeetle.mixin",
+  "plugin": "com.goodcontent.railbeetle.compat.alexscaves.OptionalAlexMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["AlexBiomeConfigIoMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

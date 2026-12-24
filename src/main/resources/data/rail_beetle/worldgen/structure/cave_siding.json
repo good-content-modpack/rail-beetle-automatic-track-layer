@@ -1,0 +1,7 @@
+{
+  "type": "rail_beetle:cave_siding",
+  "biomes": "#rail_beetle:has_structure/cave_siding",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

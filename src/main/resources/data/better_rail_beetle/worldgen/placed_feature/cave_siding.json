@@ -1,7 +1,0 @@
-{
-  "feature": "better_rail_beetle:cave_siding",
-  "placement": [
-    {"type": "minecraft:rarity_filter", "chance": 16},
-    {"type": "minecraft:biome"}
-  ]
-}
